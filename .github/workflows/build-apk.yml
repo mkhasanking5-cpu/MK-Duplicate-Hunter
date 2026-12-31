@@ -8,19 +8,20 @@ jobs:
     steps:
       - uses: actions/checkout@v4
       - name: Unzip project
-        run: unzip -o mk-duplicate-cleaner.zip -d project
+        run: unzip -o mk-duplicate-hunter.zip -d project
       - uses: actions/setup-java@v4
         with:
           distribution: temurin
           java-version: '17'
       - uses: gradle/actions/setup-gradle@v4
         with:
-          gradle-version: '8.9'
+          gradle-version: '8.13'
       - name: Build
         working-directory: project
-        run: gradle assembleDebug --no-daemon --stacktrace
+        run: |
+          gradle assembleDebug --no-daemon --stacktrace
+          cp app/build/outputs/apk/debug/app-debug.apk MK_Duplicate_Hunter.apk
       - uses: actions/upload-artifact@v4
         with:
-          name: MK-Duplicate-Cleaner-APK
-          path: project/app/build/outputs/apk/debug/app-debug.apk
-          
+          name: MK_Duplicate_Hunter
+          path: project/MK_Duplicate_Hunter.apk
